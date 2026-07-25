@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bento — AI Financial Assistant
 
-## Getting Started
+**Find wasted subscriptions, negotiate bills lower, and save $500-2,000/year — automatically.**
 
-First, run the development server:
+[![Deal Page](https://img.shields.io/badge/Weekend_Flash_Sale-LIVE-10b981)](https://bento.ctonew.app/lifetime)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🔥 Weekend Flash Sale — Ends Sunday Midnight
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Tier | Price | |
+|---|---|---|
+| 💻 DIY Software | **$9** lifetime | [Buy](https://buy.stripe.com/14A5kCaDk74K4cmf5g1ZS0d) |
+| 🔍 Personal Finance Audit | **$99** (10 spots) | [Buy](https://buy.stripe.com/00w8wO3aS4WC6ku5uG1ZS0e) |
+| 🏢 Business SaaS Audit | **$499** (10 spots) | [Buy](https://buy.stripe.com/7sY00i7r888OaAK9KW1ZS0f) |
+| 🚀 Complete Financial Overhaul | **$999** (5 spots) | [Buy](https://buy.stripe.com/6oUcN4eTA4WC6ku5uG1ZS0g) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Double money-back guarantee on all tiers.**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What Bento Does
 
-## Learn More
+- 🔍 **Subscription Detection** — Finds every forgotten subscription across your accounts
+- 💬 **Bill Negotiation** — Generates personalized scripts to lower internet, phone, and insurance bills
+- 💰 **Refund Automation** — Files price-drop refunds and late-delivery claims
+- 📋 **Warranty Tracking** — Keeps receipts and alerts you before warranties expire
+- 📊 **Credit Monitoring** — Watches for changes and alerts you
 
-To learn more about Next.js, take a look at the following resources:
+## Free Tools
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Money Leak Calculator](https://bento.ctonew.app/calculator) — 2-minute scan
+- [Bill Negotiation Script Generator](https://bento.ctonew.app/tools/bill-negotiator)
+- [Subscription Detector](https://bento.ctonew.app/tools/subscription-detector)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
+Next.js 14 · TypeScript · Tailwind CSS · Supabase · Stripe · OpenAI
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Links
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 🌐 [bento.ctonew.app](https://bento.ctonew.app)
+- 💰 [Weekend Deal](https://bento.ctonew.app/lifetime)
+- 📝 [Blog](https://bento.ctonew.app/blog)
