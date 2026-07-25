@@ -12,32 +12,49 @@ import {
   Star,
   ArrowRight,
   Sparkles,
+  UserCheck,
+  Clock,
+  FileText,
+  Search,
+  ClipboardCheck,
+  TrendingUp,
+  Building2,
+  Briefcase,
+  Users,
+  Gem,
+  Crown,
 } from "lucide-react";
 import FlashSaleCountdown from "@/components/marketing/flash-sale-countdown";
 import SoldCounter from "@/components/marketing/sold-counter";
 
 export const metadata: Metadata = {
-  title: "Get Bento Lifetime — $29 Today Only (35 Spots)",
+  title: "Bento Lifetime Deal — This Weekend Only ($9–$999)",
   description:
-  "Today-only flash sale: first 35 buyers get lifetime access for $29. Double-your-money-back guarantee: if Bento doesn't save you $500, get $58 back. Unlimited subscription tracking, automatic bill negotiation, refund filing, warranty tracking.",
+    "This weekend only: get Bento lifetime access from $9 DIY to $999 complete financial overhaul. Every tier includes a savings guarantee.",
+  alternates: {
+    canonical: "https://bento.ctonew.app/lifetime",
+  },
   openGraph: {
-  title: "Get Bento Lifetime — $29 Today Only",
-  description:
-    "Today-only flash sale: lifetime access for $29. Only 35 spots. Double-your-money-back guarantee. Unlimited features, all future updates. Normally $228/year.",
-  url: "https://bento.app/lifetime",
-  siteName: "Bento",
-  locale: "en_US",
-  type: "website",
+    title: "Bento Lifetime Deal — This Weekend Only",
+    description:
+      "Four tiers this weekend: $9 DIY, $99 personal audit, $499 business audit, or $999 complete overhaul. Guaranteed savings or your money back. Limited spots.",
+    url: "https://bento.ctonew.app/lifetime",
+    siteName: "Bento",
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
-  card: "summary_large_image",
-  title: "Get Bento Lifetime — $29 Today Only",
-  description:
-    "Today-only: lifetime access for $29 with double-your-money-back guarantee. Only 35 spots. All features, all future updates.",
+    card: "summary_large_image",
+    title: "Bento Lifetime Deal — This Weekend Only",
+    description:
+      "$9 DIY, $99 personal audit, $499 business audit, or $999 complete overhaul. Guaranteed savings on every tier. Limited spots available.",
   },
 };
 
-const STRIPE_LINK = "https://buy.stripe.com/28E4gyfXEexc4cm4qC1ZS08";
+const STRIPE_LINK = "https://buy.stripe.com/14A5kCaDk74K4cmf5g1ZS0d";
+const PREMIUM_LINK = "https://buy.stripe.com/00w8wO3aS4WC6ku5uG1ZS0e";
+const BUSINESS_LINK = "https://buy.stripe.com/7sY00i7r888OaAK9KW1ZS0f";
+const OVERHAUL_LINK = "https://buy.stripe.com/6oUcN4eTA4WC6ku5uG1ZS0g";
 
 const features = [
   {
@@ -85,9 +102,53 @@ const features = [
   {
     title: "No Recurring Fees, Ever",
     description:
-      "Pay $29 once and you're done. No monthly charges, no annual renewals, no surprise price hikes. Bento works for you forever.",
+      "Pay $9 once and you're done. No monthly charges, no annual renewals, no surprise price hikes. Bento works for you forever.",
     icon: <Gift className="h-5 w-5" />,
   },
+];
+
+const diyFeatures = [
+  "Full Bento Consumer plan — lifetime access",
+  "Unlimited subscription tracking",
+  "Automatic bill negotiation",
+  "Refund filing & price-drop alerts",
+  "Warranty tracking & credit monitoring",
+  "Savings Score & leaderboard",
+  "All future features included",
+  "No recurring fees, ever",
+];
+
+const premiumFeatures = [
+  { text: "Manual subscription audit — I review every charge", icon: <Search className="h-4 w-4" /> },
+  { text: "Bill negotiation analysis — exact scripts & targets", icon: <ClipboardCheck className="h-4 w-4" /> },
+  { text: "Refund opportunities — every purchase scanned", icon: <RefreshCw className="h-4 w-4" /> },
+  { text: "Warranty check — all active warranties documented", icon: <Shield className="h-4 w-4" /> },
+  { text: "Personalized savings plan — prioritized by impact", icon: <TrendingUp className="h-4 w-4" /> },
+  { text: "Detailed report delivered within 24 hours", icon: <Clock className="h-4 w-4" /> },
+  { text: "Includes $9 DIY lifetime access for free", icon: <Gift className="h-4 w-4" /> },
+  { text: "$500+ savings guaranteed or full refund", icon: <ShieldCheck className="h-4 w-4" /> },
+];
+
+const businessFeatures = [
+  { text: "Full audit of all SaaS subscriptions & vendor contracts", icon: <Search className="h-4 w-4" /> },
+  { text: "Business rate negotiation with every provider", icon: <Briefcase className="h-4 w-4" /> },
+  { text: "Identify redundant tools & overlapping services", icon: <RefreshCw className="h-4 w-4" /> },
+  { text: "Team-wide savings plan with prioritized actions", icon: <Users className="h-4 w-4" /> },
+  { text: "Detailed savings report delivered within 48 hours", icon: <Clock className="h-4 w-4" /> },
+  { text: "Unlimited business subscription monitoring access", icon: <Building2 className="h-4 w-4" /> },
+  { text: "Includes Bento lifetime for your whole team", icon: <Gift className="h-4 w-4" /> },
+  { text: "$2,000+ savings target or partial refund", icon: <ShieldCheck className="h-4 w-4" /> },
+];
+
+const overhaulFeatures = [
+  { text: "Personal finance audit — every account reviewed", icon: <Search className="h-4 w-4" /> },
+  { text: "Business subscription & vendor contract audit", icon: <Building2 className="h-4 w-4" /> },
+  { text: "Negotiate ALL your bills — personal & business", icon: <Briefcase className="h-4 w-4" /> },
+  { text: "File ALL eligible refunds across every account", icon: <RefreshCw className="h-4 w-4" /> },
+  { text: "12 months Bento Family Plan included ($588 value)", icon: <Users className="h-4 w-4" /> },
+  { text: "Quarterly financial check-ins for a full year", icon: <Clock className="h-4 w-4" /> },
+  { text: "Priority support — direct line, always", icon: <Gem className="h-4 w-4" /> },
+  { text: "Guaranteed $5,000+ in identified savings", icon: <ShieldCheck className="h-4 w-4" /> },
 ];
 
 const testimonials = [
@@ -115,7 +176,12 @@ const faqs = [
   {
     question: "Is this really a lifetime deal?",
     answer:
-      "Yes — one payment of $29 gives you lifetime access to Bento's Consumer plan. No monthly fees, no annual charges, no expiration. As long as Bento exists, your account stays active with full access.",
+      "Yes — one payment of $9 gives you lifetime access to Bento's Consumer plan. No monthly fees, no annual charges, no expiration. As long as Bento exists, your account stays active with full access.",
+  },
+  {
+    question: "What's the difference between the $9 and $99 options?",
+    answer:
+      "The $9 tier is DIY software — you get full lifetime access to Bento and run everything yourself. The $99 tier is Done-For-You: I personally audit your finances, find every savings opportunity, and deliver a detailed report within 24 hours. It also includes the $9 lifetime plan for free. If I don't find at least $500 in savings, you get a full refund.",
   },
   {
     question: "What if Bento shuts down?",
@@ -145,18 +211,86 @@ const faqs = [
   {
     question: "What happens after I buy?",
     answer:
-      "You'll receive an email with a link to create your Bento account. Once you're in, connect your accounts and Bento starts scanning immediately. Most users see their first savings within 48 hours.",
+      "You'll receive an email with a link to create your Bento account. Once you're in, connect your accounts and Bento starts scanning immediately. Most users see their first savings within 48 hours. For $99 audit customers, you'll also receive a detailed savings report within 24 hours.",
   },
   {
     question: "How does the money-back guarantee work?",
     answer:
-      "If Bento doesn't save you at least $500 in your first year, we'll refund you $58 — double your money back. No risk. Just email support@bento.app within 12 months of purchase.",
+      "For the $9 DIY plan: if Bento doesn't save you at least $500 in your first year, we'll refund you $18 — double your money back. For the $99 audit: if I don't find at least $500 in savings opportunities in your personal audit, you get a full $99 refund. No risk either way.",
+  },
+  {
+    question: "Are there really only 10 audit spots?",
+    answer:
+      "Yes. I'm personally reviewing each set of finances, which takes real time and attention. I can only do 10 thorough audits this weekend. Once they're sold, the $99 option disappears — first come, first served.",
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Bento Lifetime Deal",
+  description:
+    "Bento is an AI life-admin assistant that turns saving money into a game. Four tiers this weekend: $9 DIY software, $99 personal finance audit, $499 business subscription audit, and $999 complete financial overhaul. Every tier includes a savings guarantee.",
+  brand: {
+    "@type": "Brand",
+    name: "Bento",
+  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "DIY Lifetime Software",
+      price: "9.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      validFrom: "2026-07-25",
+      validThrough: "2026-07-31",
+      url: "https://bento.ctonew.app/lifetime",
+      description: "Full Bento Consumer plan — lifetime access. Unlimited subscription tracking, automatic bill negotiation, refund filing, warranty tracking, credit monitoring, and all future features included.",
+    },
+    {
+      "@type": "Offer",
+      name: "Personal Finance Audit",
+      price: "99.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/LimitedAvailability",
+      validFrom: "2026-07-25",
+      validThrough: "2026-07-31",
+      url: "https://bento.ctonew.app/lifetime",
+      description: "Done-for-you personal finance audit. Manual subscription review, bill negotiation analysis, refund opportunity scan, warranty check, and personalized savings plan. $500+ savings guaranteed or full refund.",
+    },
+    {
+      "@type": "Offer",
+      name: "Business Subscription Audit",
+      price: "499.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/LimitedAvailability",
+      validFrom: "2026-07-25",
+      validThrough: "2026-07-31",
+      url: "https://bento.ctonew.app/lifetime",
+      description: "For freelancers, agencies, and small businesses. Full audit of all SaaS subscriptions and vendor contracts, business rate negotiation, redundant tool identification, and team-wide savings plan. $2,000+ savings target.",
+    },
+    {
+      "@type": "Offer",
+      name: "Complete Financial Overhaul",
+      price: "999.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/LimitedAvailability",
+      validFrom: "2026-07-25",
+      validThrough: "2026-07-31",
+      url: "https://bento.ctonew.app/lifetime",
+      description: "The full financial reset. Personal and business audit, negotiate all bills, file all eligible refunds, 12 months Bento Family Plan, quarterly check-ins for a full year, and priority support. Guaranteed $5,000+ in identified savings.",
+    },
+  ],
+};
+
 export default function LifetimePage() {
   return (
-    <div className="flex flex-col">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="flex flex-col">
       {/* ── Flash Sale Countdown Banner ── */}
       <div className="bg-red-50 dark:bg-red-950/20 border-b border-red-200 dark:border-red-800">
         <div className="container py-3 text-center">
@@ -168,7 +302,7 @@ export default function LifetimePage() {
       <div className="bg-amber-50 dark:bg-amber-950/20 border-b border-amber-200 dark:border-amber-800">
         <div className="container py-2.5 text-center">
           <p className="text-sm font-semibold text-amber-800 dark:text-amber-200">
-            ⚡ Flash Sale: $29 lifetime access. First 35 buyers only. Today only.
+            ⚡ Flash Sale: $9 lifetime to $999 complete overhaul. This weekend only.
           </p>
         </div>
       </div>
@@ -189,38 +323,22 @@ export default function LifetimePage() {
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-4">
-              Get Bento Forever
-              <br />
-              <span className="text-primary">Only $29 Today</span>
+              Bento Lifetime Deal — This Weekend Only
             </h1>
 
-            <p className="text-lg text-muted-foreground md:text-xl mb-2">
-              <span className="line-through text-muted-foreground/60">$228/year</span>{" "}
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                $29
-              </span>{" "}
-              — one payment, lifetime access. First 35 buyers only.
+            <p className="text-lg text-muted-foreground md:text-xl mb-2 max-w-2xl mx-auto">
+              Four ways to save. From{" "}
+              <span className="font-semibold text-foreground">$9 DIY software</span> to{" "}
+              <span className="font-semibold text-foreground">$999 complete overhaul</span>.
+              Every tier comes with a savings guarantee.
             </p>
 
             <p className="text-sm text-red-600 dark:text-red-400 font-semibold mb-8">
-              ⏰ Today only. Only 35 spots. Price goes to $19/month at midnight.
-            </p>
-
-            {/* CTA Button */}
-            <a
-              href={STRIPE_LINK}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-10 py-5 text-lg font-bold text-primary-foreground shadow-xl hover:bg-primary/90 transition-all hover:scale-[1.02] active:scale-[0.98]"
-            >
-              Get Lifetime Access — $29
-              <ArrowRight className="h-5 w-5" />
-            </a>
-
-            <p className="text-sm text-muted-foreground mt-4">
-              Double-your-money-back guarantee &middot; Secure Stripe checkout
+              ⏰ All deals end Sunday at midnight.
             </p>
 
             {/* Social Proof */}
-            <div className="flex items-center justify-center gap-6 mt-8 pt-6 border-t border-border/50 flex-wrap">
+            <div className="flex items-center justify-center gap-6 pt-6 border-t border-border/50 flex-wrap">
               <SoldCounter />
               <div className="hidden sm:block h-5 w-px bg-border" />
               <div className="flex items-center gap-1.5">
@@ -229,6 +347,245 @@ export default function LifetimePage() {
                   30-day money-back guarantee
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Two Pricing Tiers ── */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+              Choose your path to savings
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              DIY software, personal audit, business audit, or a complete financial overhaul. Every option pays for itself — fast.
+            </p>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-2 max-w-4xl mx-auto">
+            {/* ── $9 DIY Tier ── */}
+            <div className="rounded-2xl border-2 border-border bg-card p-8 flex flex-col">
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
+                  <Zap className="h-3 w-3" />
+                  DIY Software
+                </div>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-4xl font-bold">$9</span>
+                  <span className="text-muted-foreground text-sm">one-time</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  <span className="line-through">$228/year</span> — lifetime access, all features included.
+                </p>
+              </div>
+
+              <ul className="space-y-3 mb-8 flex-1">
+                {diyFeatures.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm">
+                    <ShieldCheck className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={STRIPE_LINK}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all hover:scale-[1.01] active:scale-[0.98] w-full"
+              >
+                Get DIY Lifetime Access — $9
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                First 35 buyers &middot; Double-your-money-back guarantee
+              </p>
+            </div>
+
+            {/* ── $99 Premium Tier ── */}
+            <div className="rounded-2xl border-2 border-amber-400 bg-card p-8 flex flex-col relative overflow-hidden">
+              {/* Urgency badge */}
+              <div className="absolute -right-0 top-6">
+                <div className="bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg animate-pulse">
+                  Only 10 spots
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 dark:bg-amber-900/30 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 mb-3">
+                  <UserCheck className="h-3 w-3" />
+                  Done-For-You
+                </div>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-4xl font-bold">$99</span>
+                  <span className="text-muted-foreground text-sm">one-time</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  I&apos;ll personally review your finances and deliver a savings report within 24 hours.
+                </p>
+              </div>
+
+              {/* Premium features */}
+              <ul className="space-y-3 mb-6 flex-1">
+                {premiumFeatures.map((f) => (
+                  <li key={f.text} className="flex items-start gap-2.5 text-sm">
+                    <span className="text-amber-500 mt-0.5 shrink-0">{f.icon}</span>
+                    <span>{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Guarantee highlight */}
+              <div className="rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 p-4 mb-6">
+                <div className="flex items-center gap-2 mb-1">
+                  <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <span className="text-sm font-bold text-amber-800 dark:text-amber-200">
+                    $500+ Savings Guarantee
+                  </span>
+                </div>
+                <p className="text-xs text-amber-700 dark:text-amber-300">
+                  If I don&apos;t find at least $500 in savings opportunities, you get a full refund — no questions asked.
+                </p>
+              </div>
+
+              <a
+                href={PREMIUM_LINK}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-6 py-3.5 text-base font-bold text-white shadow-lg hover:bg-amber-700 transition-all hover:scale-[1.01] active:scale-[0.98] w-full"
+              >
+                Get Personal Audit — $99
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                Only 10 spots this weekend &middot; Includes $9 lifetime plan free
+              </p>
+            </div>
+          </div>
+
+          {/* ── Row 2: Business + Overhaul ── */}
+          <div className="grid gap-8 lg:grid-cols-2 max-w-4xl mx-auto mt-8">
+            {/* ── $499 Business Audit Tier ── */}
+            <div className="rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 bg-card p-8 flex flex-col relative overflow-hidden">
+              {/* Urgency badge */}
+              <div className="absolute -right-0 top-6">
+                <div className="bg-indigo-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg">
+                  Only 10 spots
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 rounded-full bg-indigo-100 dark:bg-indigo-900/30 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-3">
+                  <Building2 className="h-3 w-3" />
+                  Business
+                </div>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-4xl font-bold">$499</span>
+                  <span className="text-muted-foreground text-sm">one-time</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  For freelancers, agencies &amp; small businesses. Complete SaaS &amp; vendor contract audit.
+                </p>
+              </div>
+
+              <ul className="space-y-3 mb-6 flex-1">
+                {businessFeatures.map((f) => (
+                  <li key={f.text} className="flex items-start gap-2.5 text-sm">
+                    <span className="text-indigo-500 mt-0.5 shrink-0">{f.icon}</span>
+                    <span>{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Guarantee highlight */}
+              <div className="rounded-lg bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800 p-4 mb-6">
+                <div className="flex items-center gap-2 mb-1">
+                  <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                  <span className="text-sm font-bold text-indigo-800 dark:text-indigo-200">
+                    $2,000+ Savings Target
+                  </span>
+                </div>
+                <p className="text-xs text-indigo-700 dark:text-indigo-300">
+                  We target $2,000+ in business savings. If we fall significantly short, a partial refund is available.
+                </p>
+              </div>
+
+              <a
+                href={BUSINESS_LINK}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3.5 text-base font-bold text-white shadow-lg hover:bg-indigo-700 transition-all hover:scale-[1.01] active:scale-[0.98] w-full"
+              >
+                Get Business Audit — $499
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                Only 10 spots &middot; Includes Bento lifetime for your whole team
+              </p>
+            </div>
+
+            {/* ── $999 Complete Overhaul Tier ── */}
+            <div className="rounded-2xl border-2 border-violet-400 dark:border-violet-600 bg-card p-8 flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-50/50 to-transparent dark:from-violet-950/20 dark:to-transparent">
+              {/* Best Value badge */}
+              <div className="absolute -right-0 top-6">
+                <div className="bg-violet-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg">
+                  Best Value
+                </div>
+              </div>
+
+              {/* Urgency badge */}
+              <div className="absolute -right-0 top-16">
+                <div className="bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg animate-pulse">
+                  Only 5 spots
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <div className="inline-flex items-center gap-2 rounded-full bg-violet-100 dark:bg-violet-900/30 px-3 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300 mb-3">
+                  <Crown className="h-3 w-3" />
+                  Premium
+                </div>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <span className="text-4xl font-bold">$999</span>
+                  <span className="text-muted-foreground text-sm">one-time</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Personal + business, everything included. The full financial reset.
+                </p>
+              </div>
+
+              <ul className="space-y-3 mb-6 flex-1">
+                {overhaulFeatures.map((f) => (
+                  <li key={f.text} className="flex items-start gap-2.5 text-sm">
+                    <span className="text-violet-500 mt-0.5 shrink-0">{f.icon}</span>
+                    <span>{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Guarantee highlight */}
+              <div className="rounded-lg bg-violet-50 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-800 p-4 mb-6">
+                <div className="flex items-center gap-2 mb-1">
+                  <ShieldCheck className="h-4 w-4 text-violet-600 dark:text-violet-400" />
+                  <span className="text-sm font-bold text-violet-800 dark:text-violet-200">
+                    $5,000+ Savings Guarantee
+                  </span>
+                </div>
+                <p className="text-xs text-violet-700 dark:text-violet-300">
+                  If we don&apos;t identify at least $5,000 in combined savings, you get a full refund — no questions asked.
+                </p>
+              </div>
+
+              <a
+                href={OVERHAUL_LINK}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 px-6 py-3.5 text-base font-bold text-white shadow-lg hover:from-violet-700 hover:to-purple-700 transition-all hover:scale-[1.01] active:scale-[0.98] w-full"
+              >
+                Get Complete Overhaul — $999
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                Only 5 spots &middot; 12 months Family Plan included ($588 value)
+              </p>
             </div>
           </div>
         </div>
@@ -251,7 +608,7 @@ export default function LifetimePage() {
                 </div>
               </div>
               <div className="rounded-xl bg-background border p-6 ring-2 ring-red-400 ring-offset-2">
-                <div className="text-3xl font-bold text-primary mb-1">$29</div>
+                <div className="text-3xl font-bold text-primary mb-1">$9</div>
                 <div className="text-sm text-muted-foreground">
                   One-time flash sale price{" "}
                   <span className="line-through text-muted-foreground/50">
@@ -269,8 +626,9 @@ export default function LifetimePage() {
               </div>
             </div>
             <p className="text-lg text-muted-foreground mt-8">
-              The average Bento user saves $847/year. You pay $29 once. After
-              about 2 weeks, you&apos;re in profit forever.
+              The average Bento user saves $847/year. You pay $9 once. After
+              about 2 weeks, you&apos;re in profit forever. Or go with the
+              $99 audit and I&apos;ll guarantee $500+ in savings on day one.
             </p>
           </div>
         </div>
@@ -385,10 +743,10 @@ export default function LifetimePage() {
               30-Day Money-Back Guarantee
             </h2>
             <p className="text-lg text-muted-foreground">
-              If Bento doesn&apos;t save you at least $99 in your first year,
-              we&apos;ll refund every penny. No questions asked. We&apos;re that
-              confident you&apos;ll save more than you paid — usually in your
-              first month.
+              $9 DIY: if Bento doesn&apos;t save you $500 in your first year,
+              we&apos;ll refund you $18 — double your money back. $99 Audit: if
+              I don&apos;t find $500+ in savings, you get a full refund. Either
+              way, there&apos;s zero risk.
             </p>
           </div>
         </div>
@@ -398,19 +756,41 @@ export default function LifetimePage() {
       <section className="py-20 bg-primary">
         <div className="container text-center">
           <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl mb-4">
-            One payment. Lifetime savings.
+            One weekend. Four ways to save.
           </h2>
           <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">
-            Pay $99 once and Bento saves you money every month, forever. 30-day
-            money-back guarantee. This price ends in 24 hours.
+            From $9 DIY to a $999 complete financial overhaul — pick the level that fits. Every option ends Sunday at midnight. Zero risk on all tiers.
           </p>
-          <a
-            href={STRIPE_LINK}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-10 py-5 text-lg font-bold text-primary shadow-xl hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-[0.98]"
-          >
-            Get Lifetime Access — $99
-            <ArrowRight className="h-5 w-5" />
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
+            <a
+              href={STRIPE_LINK}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-primary shadow-xl hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            >
+              $9 DIY
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={PREMIUM_LINK}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl hover:bg-amber-600 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            >
+              $99 Audit
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={BUSINESS_LINK}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-indigo-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl hover:bg-indigo-600 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            >
+              $499 Business
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={OVERHAUL_LINK}
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-violet-500 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-xl hover:from-violet-600 hover:to-purple-700 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            >
+              $999 Overhaul
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
           <p className="text-sm text-primary-foreground/60 mt-4">
             Secure checkout via Stripe &middot; Instant account activation
           </p>
@@ -433,5 +813,6 @@ export default function LifetimePage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
