@@ -124,26 +124,34 @@ export default function BlogLayout({
                 <ul className="space-y-3">
                   <li>
                     <Link
+                      href="/blog/how-to-save-500-dollars-this-month"
+                      className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
+                    >
+                      How to Save $500 This Month
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/blog/saas-stack-audit-small-business"
+                      className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
+                    >
+                      The SaaS Stack Audit
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/blog/bill-negotiation-scripts-that-work"
+                      className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
+                    >
+                      Bill Negotiation Scripts That Work
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/blog/forgotten-subscriptions"
                       className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
                     >
                       10 Subscriptions You're Probably Still Paying For
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/negotiate-internet-bill"
-                      className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
-                    >
-                      How to Negotiate Your Internet Bill
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/hidden-cost-of-life-admin"
-                      className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors line-clamp-2"
-                    >
-                      The Hidden Cost of Life Admin
                     </Link>
                   </li>
                 </ul>

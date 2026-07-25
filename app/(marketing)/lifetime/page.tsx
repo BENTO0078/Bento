@@ -14,7 +14,6 @@ import {
   Sparkles,
   UserCheck,
   Clock,
-  FileText,
   Search,
   ClipboardCheck,
   TrendingUp,

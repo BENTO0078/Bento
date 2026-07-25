@@ -6,6 +6,9 @@ import Link from "next/link";
 import ForgottenSubscriptionsPost from "../content/forgotten-subscriptions";
 import NegotiateInternetBillPost from "../content/negotiate-internet-bill";
 import HiddenCostOfLifeAdminPost from "../content/hidden-cost-of-life-admin";
+import HowToSave500DollarsThisMonthPost from "../content/how-to-save-500-dollars-this-month";
+import SaasStackAuditSmallBusinessPost from "../content/saas-stack-audit-small-business";
+import BillNegotiationScriptsThatWorkPost from "../content/bill-negotiation-scripts-that-work";
 
 const postComponents: Record<
   string,
@@ -14,6 +17,9 @@ const postComponents: Record<
   "forgotten-subscriptions": ForgottenSubscriptionsPost,
   "negotiate-internet-bill": NegotiateInternetBillPost,
   "hidden-cost-of-life-admin": HiddenCostOfLifeAdminPost,
+  "how-to-save-500-dollars-this-month": HowToSave500DollarsThisMonthPost,
+  "saas-stack-audit-small-business": SaasStackAuditSmallBusinessPost,
+  "bill-negotiation-scripts-that-work": BillNegotiationScriptsThatWorkPost,
 };
 
 interface Props {
