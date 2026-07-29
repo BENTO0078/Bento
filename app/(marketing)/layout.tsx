@@ -1,131 +1,63 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { Sparkles } from "lucide-react";
 
-export default async function MarketingLayout({
+export const metadata: Metadata = {
+  title: {
+    default: "Bento — AI Financial Assistant | Save $500-2,000/Year Automatically",
+    template: "%s | Bento",
+  },
+  description:
+    "Bento finds forgotten subscriptions, negotiates bills lower, files refunds, and tracks warranties — automatically. Free 2-minute scan.",
+};
+
+export default function MarketingLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const isAuthenticated = !!user;
-
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <>
+      {/* Nav */}
+      <header className="sticky top-0 z-50 border-b border-border/40 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-            <span className="text-primary">Bento</span>
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 font-bold text-xl tracking-tight"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 text-white text-sm">
+              B
+            </span>
+            Bento
           </Link>
-          <nav className="hidden md:flex items-center gap-6">
-            <Link
-              href="/#features"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Features
-            </Link>
+
+          {/* Nav links */}
+          <nav className="flex items-center gap-1 sm:gap-4">
             <Link
               href="/#how-it-works"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-2 rounded-md"
             >
               How It Works
             </Link>
             <Link
-              href="/pricing"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              href="/calculator"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-2 rounded-md"
             >
-              Pricing
+              Calculator
             </Link>
             <Link
-              href="/tools/bill-negotiator"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              href="/lifetime"
+              className="relative inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:from-emerald-600 hover:to-teal-600 hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
             >
-              Bill Negotiator
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>$9 Lifetime</span>
             </Link>
-            <Link
-              href="/tools/subscription-detector"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Subscription Detector
-            </Link>
-            <Link
-              href="/blog"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/leaderboard"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Leaderboard
-            </Link>
-            {!isAuthenticated && (
-              <Link
-                href="/lifetime"
-                className="text-sm font-semibold text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 transition-colors animate-pulse"
-              >
-                Flash Sale ⚡ $99
-              </Link>
-            )}
           </nav>
-          <div className="flex items-center gap-4">
-            {isAuthenticated ? (
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-              >
-                Dashboard
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90 transition-colors"
-                >
-                  Get Started
-                </Link>
-              </>
-            )}
-          </div>
         </div>
       </header>
-      <main className="flex-1">{children}</main>
-      <footer className="border-t">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 py-10">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Bento. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            <Link
-              href="/pricing"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Pricing
-            </Link>
-            <Link
-              href="#"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="#"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Terms
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
+
+      <main>{children}</main>
+    </>
   );
 }

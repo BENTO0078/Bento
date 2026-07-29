@@ -23,13 +23,16 @@ create index idx_analytics_pageviews_path on public.analytics_pageviews(path);
 create index idx_analytics_pageviews_ip_hash on public.analytics_pageviews(ip_hash);
 
 -- RLS: allow authenticated users to read analytics (founder dashboard)
--- Inserts are done via service role (middleware), bypassing RLS
+-- Inserts are done via service role (middleware) when available; anon inserts as fallback
 alter table public.analytics_pageviews enable row level security;
 
 create policy "analytics_pageviews_select_authenticated" on public.analytics_pageviews
   for select using (auth.role() = 'authenticated');
 
--- No insert policy needed — middleware uses service role which bypasses RLS
+-- Allow anon inserts as fallback when service_role_key is not configured
+-- (this is less secure — prefer setting SUPABASE_SERVICE_ROLE_KEY in .env.local)
+create policy "analytics_pageviews_insert_anon" on public.analytics_pageviews
+  for insert with check (true);
 
 -- ============================================================
 -- HELPER FUNCTIONS

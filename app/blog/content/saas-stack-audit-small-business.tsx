@@ -295,7 +295,7 @@ export default function SaasStackAuditSmallBusinessPost() {
           in the first month. Limited to 10 businesses this month.
         </p>
         <a
-          href="https://buy.stripe.com/00w8wO3aS4WC6ku5uG1ZS0e"
+          href="https://buy.stripe.com/7sY00i7r888OaAK9KW1ZS0f"
           className="inline-flex items-center gap-2 rounded-md bg-white px-8 py-4 text-base font-bold text-blue-700 shadow-lg hover:bg-white/95 transition-all hover:scale-105"
         >
           <Building2 className="h-5 w-5" />
