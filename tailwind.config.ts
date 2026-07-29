@@ -128,6 +128,22 @@ const config: Config = {
                   '0%': { opacity: '0', transform: 'scale(0.5) rotate(0deg)' },
                   '50%': { opacity: '1', transform: 'scale(1.2) rotate(10deg)' },
                   '100%': { opacity: '0', transform: 'scale(0.5) rotate(-10deg)' }
+              },
+              'gradient-x': {
+                  '0%, 100%': { backgroundPosition: '0% 50%' },
+                  '50%': { backgroundPosition: '100% 50%' }
+              },
+              'pulse-subtle': {
+                  '0%, 100%': { opacity: '1' },
+                  '50%': { opacity: '0.7' }
+              },
+              'float': {
+                  '0%, 100%': { transform: 'translateY(0)' },
+                  '50%': { transform: 'translateY(-8px)' }
+              },
+              'shimmer': {
+                  '0%': { backgroundPosition: '-200% 0' },
+                  '100%': { backgroundPosition: '200% 0' }
               }
           },
           animation: {
@@ -137,7 +153,11 @@ const config: Config = {
               'slide-in-from-left': 'slide-in-from-left 0.5s ease-out',
               'zoom-in': 'zoom-in 0.5s ease-out',
               'ping-slow': 'ping-slow 2s ease-in-out infinite',
-              'sparkle': 'sparkle 1.5s ease-in-out'
+              'sparkle': 'sparkle 1.5s ease-in-out',
+              'gradient-x': 'gradient-x 4s ease infinite',
+              'pulse-subtle': 'pulse-subtle 2.5s ease-in-out infinite',
+              'float': 'float 4s ease-in-out infinite',
+              'shimmer': 'shimmer 2s linear infinite'
           }
       }
   },

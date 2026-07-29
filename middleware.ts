@@ -2,6 +2,11 @@ import { updateSession } from "@/lib/supabase/middleware";
 import { type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+// Count insert attempts for periodic logging
+let insertAttempts = 0;
+let insertSuccesses = 0;
+let insertFailures = 0;
+
 async function sha256(message: string): Promise<string> {
   const encoder = new TextEncoder();
   const data = encoder.encode(message);
@@ -11,10 +16,28 @@ async function sha256(message: string): Promise<string> {
 }
 
 async function logPageview(request: NextRequest): Promise<void> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  
+  if (!supabaseUrl) {
+      console.warn("[analytics] NEXT_PUBLIC_SUPABASE_URL not set");
+      return;
+    }
+
+  // In Edge Runtime, only NEXT_PUBLIC_ vars are available.
+  // Use anon key for inserts — the analytics_pageviews table has an RLS policy
+  // allowing anon inserts (see migration 00002_analytics.sql).
+  // The service role key is preferred but not available in Edge Runtime.
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  
+  if (!anonKey) {
+      console.warn("[analytics] NEXT_PUBLIC_SUPABASE_ANON_KEY not set");
+      return;
+    }
+
   const path = request.nextUrl.pathname;
   const referrer = request.headers.get("referer") ?? null;
   const userAgent = request.headers.get("user-agent") ?? null;
-
+  
   // Hash the IP for rough unique counting without storing raw IPs
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
@@ -22,20 +45,14 @@ async function logPageview(request: NextRequest): Promise<void> {
     "0.0.0.0";
   const ipHash = await sha256(ip);
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    }
-  );
+  const supabase = createClient(supabaseUrl, anonKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
 
   // Fire-and-forget: do NOT await, do NOT block the response.
-  // We use .then() with two callbacks instead of .catch() because
-  // Supabase's insert returns a PromiseLike, not a full Promise.
   void supabase
     .from("analytics_pageviews")
     .insert({
@@ -46,7 +63,17 @@ async function logPageview(request: NextRequest): Promise<void> {
     })
     .then(
       ({ error }) => {
-        if (error) console.warn("[analytics] insert error:", error.message);
+        insertAttempts++;
+        if (error) {
+          insertFailures++;
+          console.warn("[analytics] insert error:", error.message);
+        } else {
+          insertSuccesses++;
+        }
+        // Log summary every 50 attempts
+        if (insertAttempts % 50 === 0) {
+          console.log(`[analytics] ${insertAttempts} attempts: ${insertSuccesses} success, ${insertFailures} failures`);
+        }
       },
       (err: unknown) => {
         console.warn("[analytics] unexpected error:", err);
@@ -57,7 +84,6 @@ async function logPageview(request: NextRequest): Promise<void> {
 export async function middleware(request: NextRequest) {
   // Fire-and-forget pageview logging — do NOT await, do NOT block the response
   void logPageview(request);
-
   return await updateSession(request);
 }
 

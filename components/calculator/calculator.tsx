@@ -120,7 +120,7 @@ const SUBSCRIPTION_BOX_OPTIONS = [
 ];
 
 const STRIPE_LIFETIME_LINK =
-  "https://buy.stripe.com/28E4gyfXEexc4cm4qC1ZS08";
+  "https://buy.stripe.com/14A5kCaDk74K4cmf5g1ZS0d";
 const CALCULATOR_URL =
   "https://5d3bdd37f115ebfeaef09173b6dff7f4.ctonew.app/calculator";
 
@@ -708,7 +708,8 @@ function ShareCardSection({ total }: { total: number }) {
 
 // ─── Optional Email Capture (subtle, below CTA) ──────────────────────────────
 
-function EmailCaptureInline({ total: _total }: { total: number }) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function EmailCaptureInline(_props: { total: number }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
@@ -980,7 +981,7 @@ function MoneyLeakReport({
               <p className="text-sm text-muted-foreground">
                 <span className="line-through">$228/year</span>{" "}
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 text-lg">
-                  $29 lifetime
+                  $9 lifetime
                 </span>
               </p>
               <p className="text-xs text-red-500 font-semibold mt-1 flex items-center justify-center gap-1">

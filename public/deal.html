@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bento Lifetime — $9 Today Only</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a0a; color: #fff; line-height: 1.6;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 20px;
+  }
+  .container { max-width: 600px; width: 100%; margin: 0 auto; }
+  
+  .countdown-bar {
+    background: #dc2626; color: #fff; text-align: center;
+    padding: 12px; border-radius: 8px; margin-bottom: 24px;
+    font-weight: 700; font-size: 16px;
+  }
+  .countdown-bar span { font-size: 20px; }
+
+  .hero { text-align: center; margin-bottom: 32px; }
+  .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
+  .hero .green { color: #10b981; }
+  .hero .strike { text-decoration: line-through; color: #6b7280; }
+  .hero .price { font-size: 48px; font-weight: 900; color: #10b981; }
+  .hero p { color: #9ca3af; font-size: 16px; margin-bottom: 8px; }
+  .hero .urgent { color: #f87171; font-weight: 700; }
+
+  .box { 
+    background: #171717; border: 1px solid #262626; border-radius: 12px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .box h3 { font-size: 18px; margin-bottom: 12px; color: #10b981; }
+  .box ul { list-style: none; }
+  .box ul li { padding: 8px 0; border-bottom: 1px solid #262626; font-size: 15px; }
+  .box ul li:before { content: "✓ "; color: #10b981; font-weight: bold; }
+
+  .guarantee {
+    background: #0f2020; border: 2px solid #10b981; border-radius: 12px;
+    padding: 20px; text-align: center; margin-bottom: 24px;
+  }
+  .guarantee h3 { color: #10b981; font-size: 18px; margin-bottom: 8px; }
+  .guarantee p { font-size: 15px; color: #d1d5db; }
+
+  .cta {
+    display: block; width: 100%; background: #10b981; color: #000;
+    text-align: center; padding: 18px; border-radius: 12px;
+    font-size: 20px; font-weight: 800; text-decoration: none;
+    transition: transform 0.2s; margin-bottom: 12px;
+  }
+  .cta:hover { transform: scale(1.02); }
+
+  .trust { text-align: center; color: #6b7280; font-size: 13px; margin-bottom: 24px; }
+  .faq { margin-top: 32px; }
+  .faq h3 { font-size: 20px; margin-bottom: 16px; }
+  .faq-item { margin-bottom: 16px; }
+  .faq-item .q { font-weight: 700; color: #10b981; margin-bottom: 4px; }
+  .faq-item .a { color: #9ca3af; font-size: 14px; }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px; }
+    .hero .price { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="countdown-bar">
+    ⏰ Flash Sale Ends Sunday at Midnight — <span id="countdown">loading...</span>
+  </div>
+
+  <div class="hero">
+    <h1>Get <span class="green">Bento</span> Forever<br>Only <span class="price">$9</span> Today</h1>
+    <p><span class="strike">$228/year</span> — one payment, lifetime access</p>
+    <p class="urgent">⏰ Sunday at midnight → $19/month.</p>
+  </div>
+
+  <div class="box">
+    <h3>What You Get (Forever)</h3>
+    <ul>
+      <li>Unlimited subscription tracking — find every forgotten subscription</li>
+      <li>Automatic bill negotiation — lower your internet, phone & insurance bills</li>
+      <li>Refund filing — get money back on price drops & late deliveries</li>
+      <li>Warranty tracking — never miss a claim again</li>
+      <li>Credit monitoring — alerts & improvement tips</li>
+      <li>Savings Score & leaderboard — compete with friends</li>
+      <li>All future features — included at no extra cost</li>
+      <li>No recurring fees, ever</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>The Math</h3>
+    <p style="font-size:15px;color:#d1d5db;">
+      Average Bento user saves <strong style="color:#10b981;">$847/year</strong>.<br>
+      You pay <strong style="color:#10b981;">$9 once</strong>.<br>
+      After 2 weeks, you're in profit <strong style="color:#10b981;">forever</strong>.
+    </p>
+  </div>
+
+  <div class="guarantee">
+    <h3>🛡️ Double Your Money Back</h3>
+    <p>If Bento doesn't save you at least $500 in your first year, we'll refund you <strong>$18</strong> — double your money back. You cannot lose.</p>
+  </div>
+
+  <a href="https://buy.stripe.com/14A5kCaDk74K4cmf5g1ZS0d" class="cta">
+    Get Lifetime Access — $9
+  </a>
+
+  <div class="trust">🔒 Secure Stripe checkout · Double money-back guarantee</div>
+
+  <div class="faq">
+    <h3>FAQ</h3>
+    <div class="faq-item">
+      <div class="q">Is this really lifetime?</div>
+      <div class="a">Yes. One payment of $9. No monthly fees, no annual charges, no expiration.</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">What if I don't save money?</div>
+      <div class="a">Get $18 back — double your money. Just email us within 12 months.</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Do I get new features?</div>
+      <div class="a">Every feature we build is included. Forever.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Countdown to Sunday midnight
+  function updateCountdown() {
+    const now = new Date();
+    const sunday = new Date();
+    sunday.setDate(sunday.getDate() + ((7 - sunday.getDay()) % 7 || 7));
+    sunday.setHours(23, 59, 59, 999);
+    const diff = sunday - now;
+    if (diff <= 0) { document.getElementById('countdown').textContent = 'EXPIRED'; return; }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('countdown').textContent = `${h}h ${m}m ${s}s`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

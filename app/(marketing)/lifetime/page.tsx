@@ -365,7 +365,7 @@ export default function LifetimePage() {
 
           <div className="grid gap-8 lg:grid-cols-2 max-w-4xl mx-auto">
             {/* ── $9 DIY Tier ── */}
-            <div className="rounded-2xl border-2 border-border bg-card p-8 flex flex-col">
+            <div className="rounded-2xl border-2 border-border bg-card p-8 flex flex-col transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-200 hover:-translate-y-1">
               <div className="mb-6">
                 <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
                   <Zap className="h-3 w-3" />
@@ -391,8 +391,10 @@ export default function LifetimePage() {
 
               <a
                 href={STRIPE_LINK}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all hover:scale-[1.01] active:scale-[0.98] w-full"
+                className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-500/25 hover:from-emerald-600 hover:to-teal-600 hover:shadow-xl hover:shadow-emerald-500/30 transition-all hover:scale-[1.02] active:scale-[0.98] w-full"
               >
+                {/* Shimmer overlay */}
+                <span className="absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ backgroundSize: "200% 100%" }} />
                 Get DIY Lifetime Access — $9
                 <ArrowRight className="h-4 w-4" />
               </a>
@@ -403,7 +405,13 @@ export default function LifetimePage() {
             </div>
 
             {/* ── $99 Premium Tier ── */}
-            <div className="rounded-2xl border-2 border-amber-400 bg-card p-8 flex flex-col relative overflow-hidden">
+            <div className="rounded-2xl border-2 border-amber-400 bg-card p-8 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1">
+              {/* Most Popular badge */}
+              <div className="absolute -left-0 top-8">
+                <div className="bg-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-r-full shadow-lg">
+                  Most Popular
+                </div>
+              </div>
               {/* Urgency badge */}
               <div className="absolute -right-0 top-6">
                 <div className="bg-red-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg animate-pulse">
@@ -465,7 +473,7 @@ export default function LifetimePage() {
           {/* ── Row 2: Business + Overhaul ── */}
           <div className="grid gap-8 lg:grid-cols-2 max-w-4xl mx-auto mt-8">
             {/* ── $499 Business Audit Tier ── */}
-            <div className="rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 bg-card p-8 flex flex-col relative overflow-hidden">
+            <div className="rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 bg-card p-8 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-400 hover:-translate-y-1">
               {/* Urgency badge */}
               <div className="absolute -right-0 top-6">
                 <div className="bg-indigo-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg">
@@ -523,7 +531,9 @@ export default function LifetimePage() {
             </div>
 
             {/* ── $999 Complete Overhaul Tier ── */}
-            <div className="rounded-2xl border-2 border-violet-400 dark:border-violet-600 bg-card p-8 flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-50/50 to-transparent dark:from-violet-950/20 dark:to-transparent">
+            <div className="rounded-2xl bg-card p-8 flex flex-col relative overflow-hidden bg-gradient-to-b from-violet-50/50 to-transparent dark:from-violet-950/20 dark:to-transparent transition-all duration-300 hover:shadow-2xl hover:shadow-violet-500/20 hover:-translate-y-1" style={{ border: "2px solid transparent", backgroundClip: "padding-box" }}>
+              {/* Gradient border effect */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-400 via-purple-400 to-fuchsia-400 dark:from-violet-500 dark:via-purple-500 dark:to-fuchsia-500" style={{ zIndex: -1, margin: "-2px" }} />
               {/* Best Value badge */}
               <div className="absolute -right-0 top-6">
                 <div className="bg-violet-600 text-white text-xs font-bold px-4 py-1.5 rounded-l-full shadow-lg">
@@ -649,7 +659,7 @@ export default function LifetimePage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-xl border bg-card p-6 hover:shadow-md transition-shadow"
+                className="rounded-xl border bg-card p-6 hover:shadow-lg hover:border-emerald-200 hover:-translate-y-0.5 transition-all duration-300"
               >
                 <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   {feature.icon}
@@ -680,7 +690,7 @@ export default function LifetimePage() {
             {testimonials.map((t) => (
               <div
                 key={t.name}
-                className="rounded-xl border bg-card p-6 flex flex-col"
+                className="rounded-xl border bg-card p-6 flex flex-col hover:shadow-lg hover:border-amber-200 hover:-translate-y-0.5 transition-all duration-300"
               >
                 {/* Stars */}
                 <div className="flex gap-0.5 mb-4">
@@ -719,7 +729,7 @@ export default function LifetimePage() {
             {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-xl border bg-card p-6"
+                className="rounded-xl border bg-card p-6 hover:shadow-md hover:border-border/80 transition-all duration-200"
               >
                 <h3 className="font-semibold text-sm mb-2">{faq.question}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
