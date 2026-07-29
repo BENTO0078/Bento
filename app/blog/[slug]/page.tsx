@@ -3,17 +3,13 @@ import type { Metadata } from "next";
 import { blogPosts } from "../data";
 import { Calendar, Clock, User, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import HowToSave500DollarsThisMonthPost from "../content/how-to-save-500-dollars-this-month";
 import SaasStackAuditSmallBusinessPost from "../content/saas-stack-audit-small-business";
-import BillNegotiationScriptsThatWorkPost from "../content/bill-negotiation-scripts-that-work";
 
 const postComponents: Record<
   string,
   React.ComponentType<Record<string, never>>
 > = {
-  "how-to-save-500-dollars-this-month": HowToSave500DollarsThisMonthPost,
   "saas-stack-audit-small-business": SaasStackAuditSmallBusinessPost,
-  "bill-negotiation-scripts-that-work": BillNegotiationScriptsThatWorkPost,
 };
 
 interface Props {
